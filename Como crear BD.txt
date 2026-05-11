@@ -1,0 +1,51 @@
+Parte 1: Iniciar el proyecto
+
+Abre la terminal en Visual Studio Code y ejecuta los siguientes comandos:
+
+```powershell
+PS C:\Users\fredy\Downloads\fastapi 04-05-2026\fastapi> cd api
+PS C:\Users\fredy\Downloads\fastapi 04-05-2026\fastapi\api> dir
+PS C:\Users\fredy\Downloads\fastapi 04-05-2026\fastapi\api> python main.py
+
+
+Parte 2: Crear y configurar la base de datos
+
+1. Abre PostgreSQL y crea una base de datos llamada: conversiones
+
+2. Luego, haz clic derecho sobre la base de datos y selecciona: Query Tool
+
+3. Copia y ejecuta el siguiente script SQL:
+
+CREATE SEQUENCE IF NOT EXISTS conversiones_id_seq;
+
+CREATE TABLE IF NOT EXISTS public.conversiones
+(
+    id integer NOT NULL DEFAULT nextval('conversiones_id_seq'::regclass),
+    temperatura_original numeric(10,2) NOT NULL,
+    resultado numeric(10,2) NOT NULL,
+    tipo character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    created_at timestamp with time zone DEFAULT now(),
+    CONSTRAINT conversiones_pkey PRIMARY KEY (id)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.conversiones
+    OWNER to postgres;
+
+insert into conversiones(temperatura_original,resultado,tipo,created_at) values
+(556.00,1032.80,'Celsius a Fahrenheit','2025-02-13 09:20:12.165964-05'),
+(78.00,25.56,'Fahrenheit a Celsius','2025-02-13 09:20:26.859343-05'),
+(120.00,248.00,'Celsius a Fahrenheit','2025-02-13 10:29:46.935158-05'),
+(200.00,93.33,'Fahrenheit a Celsius','2025-02-13 10:29:57.427061-05'),
+(30.00,86.00,'Celsius a Fahrenheit','2025-02-14 08:51:59.996733-05'),
+(45.00,7.22,'Fahrenheit a Celsius','2025-02-14 09:15:46.203949-05'),
+(45.00,113.00,'Celsius a Fahrenheit','2025-02-14 18:19:02.542549-05'),
+(45.00,113.00,'Celsius a Fahrenheit','2025-02-17 11:38:56.088588-05'),
+(132.00,55.56,'Fahrenheit a Celsius','2025-02-17 20:48:34.327586-05'),
+(58.00,136.40,'Celsius a Fahrenheit','2025-02-17 20:09:58.370619-05'),
+(45.00,113.00,'Celsius a Fahrenheit','2026-04-29 17:07:40.331815-05'),
+(0.00,0.00,'string','2026-05-04 18:55:00.717234-05');
+```
+
+4. Si todo salió bien, la tabla conversiones quedará creada con datos de prueba listos para usar.
