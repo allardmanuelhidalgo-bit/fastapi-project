@@ -17,15 +17,7 @@ def get_conversion_temperatura():
             result: Result = connection.execute(query)
             resultados = []
             for row in result:
-                row_dict = dict(zip(result.keys(), row))
-                # Convertir strings de latin-1 a UTF-8 correctamente
-                for key, value in row_dict.items():
-                    if isinstance(value, str):
-                        # Intenta decodificar si es latin-1
-                        try:
-                            row_dict[key] = value.encode('latin-1').decode('utf-8')
-                        except:
-                            row_dict[key] = value
+                row_dict = dict(row._mapping)
                 resultados.append(ConversionTemperaturaSchema(**row_dict))
             return resultados
     except Exception as e:

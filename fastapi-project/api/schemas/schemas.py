@@ -1,11 +1,11 @@
-from pydantic import BaseModel, condecimal
+from pydantic import BaseModel
 from typing import Optional #cuando vienen campos nulos agregue algo para q el resultado sea simetrico
 from datetime import datetime
 
 class ConversionTemperaturaSchema(BaseModel):
     id: Optional[int] = None
-    temperatura_original: Optional[condecimal(decimal_places=2)] = None
-    resultado: Optional[condecimal(decimal_places=2)] = None
+    temperatura_original: Optional[float] = None
+    resultado: Optional[float] = None
     tipo: Optional[str] = None
     created_at: Optional[datetime] = None
 
