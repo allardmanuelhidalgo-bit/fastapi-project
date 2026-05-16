@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import select, insert, update, delete
 from sqlalchemy.engine import Result
-from database.database import engine, ct 
-from schemas.schemas import ConversionTemperaturaSchema
+from api.database.database import engine, ct 
+from api.schemas.schemas import ConversionTemperaturaSchema
 from typing import List
 
 #router exclusivo para las rutas de conversion de temperatura
@@ -15,11 +15,24 @@ def get_conversion_temperatura():
         with engine.connect() as connection:
             query = select(ct)
             result: Result = connection.execute(query)
-            resultados = [ConversionTemperaturaSchema(**dict(zip(result.keys(), row)))for row in result]
+            resultados = []
+            for row in result:
+                row_dict = dict(zip(result.keys(), row))
+                # Convertir strings de latin-1 a UTF-8 correctamente
+                for key, value in row_dict.items():
+                    if isinstance(value, str):
+                        # Intenta decodificar si es latin-1
+                        try:
+                            row_dict[key] = value.encode('latin-1').decode('utf-8')
+                        except:
+                            row_dict[key] = value
+                resultados.append(ConversionTemperaturaSchema(**row_dict))
             return resultados
     except Exception as e:
-        print(f"Error inesperado:{e}")
-        raise HTTPException(status_code=500, detail="Error al consultar la base de datos")
+        print(f"Error inesperado: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Error al consultar la base de datos: {str(e)}")
     
 @temperatura_router.get("/api/conversiones/temperatura/{conversion_id}", response_model=ConversionTemperaturaSchema)
 def get_ConvTemp(conversion_id):
