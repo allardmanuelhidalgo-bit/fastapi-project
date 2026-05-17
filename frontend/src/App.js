@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ListaConversiones from "./pages/ListaConversiones";
 import NuevaConversion from "./pages/NuevaConversion";
 import EditarConversion from "./pages/EditarConversion";
+import "./App.css";
 
 function App() {
   return (

@@ -1,38 +1,112 @@
-.App {
+/* ===== Reset básico ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Fondo general ===== */
+body {
+  background-color: #f5f5f5;
+}
+
+/* ===== Contenedor principal ===== */
+div {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== Títulos ===== */
+h2 {
+  color: #d32f2f;
+  margin-bottom: 20px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ===== Inputs y Select ===== */
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 20px 0;
+  border: 2px solid #d32f2f;
+  border-radius: 6px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+input:focus,
+select:focus {
+  border-color: #9a0007;
+  box-shadow: 0 0 8px rgba(211, 47, 47, 0.3);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+/* ===== Botones ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  background-color: #d32f2f;
   color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
 }
 
-.App-link {
-  color: #61dafb;
+button:hover {
+  background-color: #9a0007;
+  transform: translateY(-2px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* ===== Links ===== */
+a {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #d32f2f;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #9a0007;
+}
+
+/* ===== Tabla ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th {
+  background-color: #d32f2f;
+  color: white;
+  padding: 12px;
+}
+
+td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+  background-color: #ffe5e5;
+}
+
+/* ===== Botón eliminar dentro de tabla ===== */
+td button {
+  width: auto;
+  padding: 6px 12px;
+  font-size: 14px;
+  margin-left: 5px;
 }
